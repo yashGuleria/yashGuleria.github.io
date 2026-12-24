@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Portrait from '../components/Portrait.astro';
+
+const entries = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const people = await Promise.all(entries.map(async (p) => ({ id: p.id, data: p.data, Body: (await render(p)).Content })));
+const groups = [['lead', 'Principal investigator'], ['student', 'Students'], ['alumni', 'Alumni']]
+  .map(([key, label]) => ({ label, members: people.filter((p) => p.data.group === key) }))
+  .filter((g) => g.members.length);
+---
+<Base title="People" description="The members of LAMINAR, IIT Mandi.">
+  <div class="band head"><h1>People</h1></div>
+  {groups.map((g) => (
+    <section class="band group">
+      <h2>{g.label}</h2>
+      {g.members.map(({ id, data, Body }) => (
+        <article class="person" id={id}>
+          <Portrait name={data.name} photo={data.photo} />
+          <div>
+            <h3>{data.name}</h3>
+            <p class="role">{data.role}</p>
+            <Body />
+            {data.topics.length > 0 && <p class="methods">{data.topics.join(', ')}</p>}
+            {data.links.length > 0 && <p class="links">{data.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>}
+          </div>
+        </article>
+      ))}
+    </section>
+  ))}
+</Base>

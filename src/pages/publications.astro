@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
+for (const p of pubs) {
+  if (!themes.some((t) => t.id === p.data.theme)) throw new Error(`Publication "${p.id}" uses unknown theme "${p.data.theme}"`);
+}
+const used = themes.filter((t) => pubs.some((p) => p.data.theme === t.id));
+const years = [...new Set(pubs.map((p) => p.data.year))];
+const members = (await getCollection('people')).map((p) => p.data.name);
+---
+<Base title="Publications" description="Selected publications from LAMINAR, IIT Mandi.">
+  <div class="band head">
+    <h1>Publications</h1>
+    <p class="lead">Lab members are shown in bold. Citations and the latest updates are on <a href="https://scholar.google.com/citations?user=_8dbNYUAAAAJ&hl=en">Google Scholar</a>.</p>
+  </div>
+  <section class="band">
+    <div class="filters">
+      <label>Theme <select id="f-theme"><option value="">All themes</option>{used.map((t) => <option value={t.id}>{t.data.title}</option>)}</select></label>
+      <label>Year <select id="f-year"><option value="">All years</option>{years.map((y) => <option value={y}>{y}</option>)}</select></label>
+    </div>
+    <ol class="pubs">
+      {pubs.map(({ data }) => (
+        <li data-theme={data.theme} data-year={data.year}>
+          <span class="year">{data.year}</span>
+          <div>
+            <h2>{data.url ? <a href={data.url}>{data.title}</a> : data.title}</h2>
+            <p>{data.authors.split(', ').map((name, i) => <Fragment>{i > 0 ? ', ' : ''}{members.includes(name) ? <strong>{name}</strong> : name}</Fragment>)}</p>
+            <p class="venue">{data.venue}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p id="none" role="status" hidden>No publications match these filters.</p>
+  </section>
+</Base>
+
+<script>
+  const theme = document.querySelector<HTMLSelectElement>('#f-theme')!;
+  const year = document.querySelector<HTMLSelectElement>('#f-year')!;
+  const none = document.querySelector<HTMLElement>('#none')!;
+  const items = [...document.querySelectorAll<HTMLElement>('.pubs li')];
+  const apply = () => {
+    for (const li of items) {
+      li.hidden = (theme.value !== '' && li.dataset.theme !== theme.value) || (year.value !== '' && li.dataset.year !== year.value);
+    }
+    none.hidden = items.some((li) => !li.hidden);
+  };
+  theme.addEventListener('change', apply);
+  year.addEventListener('change', apply);
+  apply();
+</script>

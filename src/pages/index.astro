@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Network from '../components/Network.astro';
+import Portrait from '../components/Portrait.astro';
+import { lab } from '../lab';
+
+const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
+const people = (await getCollection('people', (p) => p.data.group !== 'alumni')).sort((a, b) => a.data.order - b.data.order);
+const news = (await getCollection('news', (n) => Boolean(n.data.when))).sort((a, b) => b.data.sort.localeCompare(a.data.sort)).slice(0, 5);
+---
+<Base>
+  <section class="hero band">
+    <Network />
+    <div class="hero-text">
+      <h1>
+        <img class="mark" src="/img/logo-mark-light.png" alt="" width="492" height="405" />
+        <img class="word" src="/img/logo-word-light.png" alt="LAMINAR" width="1155" height="190" />
+      </h1>
+      <p class="full">{lab.fullName}</p>
+      <p>{lab.about}</p>
+      <p class="actions"><a class="button" href="/research/">Research</a><a href="/people/">People</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Research themes</h2>
+    <div class="themes">
+      {themes.map((t) => <a href={`/research/#${t.id}`}><h3>{t.data.title}</h3><p>{t.body}</p></a>)}
+    </div>
+  </section>
+
+  <section class="band tint">
+    <h2>People</h2>
+    <ul class="faces">
+      {people.map(({ id, data }) => (
+        <li><a href={`/people/#${id}`}>
+          <Portrait name={data.name} photo={data.photo} />
+          <strong>{data.name}</strong>
+          <span class="role">{data.role}</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band">
+    <h2>Latest news</h2>
+    <ul class="brief">
+      {news.map(({ id, data }) => <li><span>{data.when}</span><a href={`/news/#${id}`}>{data.title}</a></li>)}
+    </ul>
+    <p><a href="/news/">All news</a></p>
+  </section>
+</Base>

@@ -1,0 +1,8 @@
+---
+interface Props { name: string; photo?: string }
+const { name, photo } = Astro.props;
+const initials = name.split(' ').map((w) => w[0]).join('');
+---
+{photo
+  ? <img class="portrait" src={photo} alt={`Portrait of ${name}`} width="320" height="400" loading="lazy" />
+  : <span class="portrait nophoto" aria-hidden="true">{initials}</span>}

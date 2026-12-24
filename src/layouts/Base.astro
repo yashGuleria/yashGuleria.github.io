@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/red-hat-display';
+import '@fontsource-variable/red-hat-text';
+import '../styles/site.css';
+import { lab } from '../lab';
+
+interface Props { title?: string; description?: string }
+const { title, description = lab.about } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  ['Research', '/research/'],
+  ['People', '/people/'],
+  ['Publications', '/publications/'],
+  ['News', '/news/'],
+  ['Join us', '/join/'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | LAMINAR` : 'LAMINAR, IIT Mandi'}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top band">
+      <a class="brand" href="/">
+        <img src="/img/logo-mark.png" alt="" width="492" height="405" />
+        <span>
+          <img src="/img/logo-word.png" alt="LAMINAR" width="1155" height="190" />
+          {lab.fullName}
+        </span>
+      </a>
+      <nav aria-label="Main">
+        {nav.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="band">
+      <div><strong>LAMINAR</strong><br />{lab.fullName}</div>
+      <div><a href="https://som.iitmandi.ac.in/">School of Management</a><br />Indian Institute of Technology Mandi</div>
+      <div><a href={`mailto:${lab.email}`}>{lab.email}</a></div>
+    </footer>
+  </body>
+</html>

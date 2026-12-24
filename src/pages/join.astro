@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { lab } from '../lab';
+---
+<Base title="Join us" description="How to get in touch about working with LAMINAR, IIT Mandi.">
+  <div class="band head">
+    <h1>Join us</h1>
+    <p class="lead">Students interested in the group's research are welcome to get in touch.</p>
+  </div>
+  <section class="band">
+    <h2>How to get in touch</h2>
+    <p>Write to <a href={`mailto:${lab.email}`}>{lab.email}</a> with:</p>
+    <ul>
+      <li>a short note on which <a href="/research/">research theme</a> interests you, and why</li>
+      <li>your CV</li>
+      <li>a link to something you have made, such as code, a report or a paper</li>
+    </ul>
+    <p>For admission to degree programmes, please check the current requirements at <a href="https://www.iitmandi.ac.in/">IIT Mandi</a>.</p>
+  </section>
+</Base>

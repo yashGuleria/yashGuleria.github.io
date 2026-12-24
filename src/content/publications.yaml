@@ -1,0 +1,168 @@
+# Copy a block to add a paper. "theme" is a file name from src/content/themes.
+# Authors who match a name in src/content/people are shown in bold.
+# The page sorts papers by year, newest first.
+
+# 2026
+- id: evolution-of-ai-book
+  title: "The Evolution of AI in Air Traffic Management: From Machine Learning to Agentic Autonomy"
+  authors: Duc-Thinh Pham, Yash Guleria, Zhi Jun Lim
+  venue: Book, Springer Nature
+  year: 2026
+  theme: robust-autonomy
+
+- id: text2traffic
+  title: "Text2Traffic: Retrieval-Enhanced In-Context Learning for Complex Air Traffic Scenario Generation"
+  authors: Yash Guleria, Duc-Thinh Pham, Ashton Low Kin Yun, Thaivalappil N. M. Nadirsha, Katherine Fennedy, Chunyao Ma, Sameer Alam
+  venue: Journal of Air Transportation, 34(3), 201–215
+  year: 2026
+  theme: generative-ai
+  url: https://doi.org/10.2514/1.D0566
+
+- id: beyond-semantic-accuracy
+  title: "Beyond Semantic Accuracy: Consequence-Aware Evaluation for Safety-Critical Language Understanding"
+  authors: Yujing Chang, Duc-Thinh Pham, Van-Phat Thai, Chunyao Ma, Yash Guleria, Pham Nhut Huy, Sameer Alam
+  venue: Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)
+  year: 2026
+  theme: generative-ai
+  url: https://doi.org/10.18653/2026.emnlp-main.2141
+
+- id: airspace-degradation
+  title: "From Airspace Degradation to Deconfliction: Predicting Safety-Critical Traffic States through the Evolution of Multiscale Complexity Metrics"
+  authors: Raúl López-Martín, Justus Renkhoff, Yash Guleria, Mohsan Jameel, Massimiliano Zanin
+  venue: Preprint, arXiv:2610.39675
+  year: 2026
+  theme: time-series
+  url: https://arxiv.org/abs/2610.39675
+
+- id: safety-oriented-evaluation
+  title: Safety-Oriented Evaluation of Language Understanding Systems for Air Traffic Control
+  authors: Yujing Chang, Yash Guleria, Duc-Thinh Pham, Nhut-Huy Pham, Ningli Wang, Vu N. Duong, Sameer Alam
+  venue: IEEE International Conference on Intelligent Transportation Systems (ITSC 2026), Naples
+  year: 2026
+  theme: generative-ai
+  url: https://arxiv.org/abs/2605.11769
+
+# 2025
+- id: flow-coordination
+  title: Deep reinforcement learning-based air traffic flow coordination in flow-centric airspace
+  authors: Chunyao Ma, Yash Guleria, Sameer Alam, Max Z. Li
+  venue: Advanced Engineering Informatics, 65, 103342
+  year: 2025
+  theme: robust-autonomy
+  url: https://doi.org/10.1016/j.aei.2025.103342
+
+- id: personalized-survey
+  title: A Survey on Personalized Conflict Resolution Approaches in Air Traffic Control
+  authors: Justus Renkhoff, Sarah Ternus, Yash Guleria
+  venue: Aerospace, 12(9), 751
+  year: 2025
+  theme: human-ai
+  url: https://doi.org/10.3390/aerospace12090751
+
+- id: leveraging-retrieval
+  title: Leveraging Retrieval-Augmented In-Context Learning for Complex Air Traffic Scenario Generation
+  authors: Yash Guleria, Duc-Thinh Pham, Ashton Low Kin Yun, Thaivalappil N. M. Nadirsha, Katherine Fennedy, Chunyao Ma, Sameer Alam
+  venue: Air Transportation Research and Development Symposium (ATRDS 2025), Prague
+  year: 2025
+  theme: generative-ai
+  url: https://hdl.handle.net/10356/213714
+
+- id: departure-slotting
+  title: An Event-Based Deep Reinforcement Learning Framework for Intelligent Departure Slotting in Mixed-Mode Runway Operations
+  authors: Duc-Thinh Pham, Sameer Alam, Yash Guleria
+  venue: Preprint, SSRN
+  year: 2025
+  theme: robust-autonomy
+  url: https://doi.org/10.2139/ssrn.5472616
+
+# 2024
+- id: conformal-automation
+  title: "Towards conformal automation in air traffic control: Learning conflict resolution strategies through behavior cloning"
+  authors: Yash Guleria, Duc-Thinh Pham, Sameer Alam, Phu N. Tran, Nicolas Durand
+  venue: Advanced Engineering Informatics, 59, 102273
+  year: 2024
+  theme: human-ai
+  url: https://doi.org/10.1016/j.aei.2023.102273
+
+- id: beyond-conformal
+  title: "Advancing Beyond Conformal Conflict Resolution in Air Traffic Control: Balancing Efficiency and Conformance"
+  authors: Yash Guleria, Duc-Thinh Pham, Sameer Alam
+  venue: 11th International Conference on Research in Air Transportation (ICRAT 2024), Singapore
+  year: 2024
+  theme: human-ai
+
+# 2023
+- id: probabilistic-conflict
+  title: Probabilistic Conflict Detection Using Heteroscedastic Gaussian Process and Bayesian Optimization
+  authors: Duc-Thinh Pham, Yash Guleria, Sameer Alam, Vu Duong
+  venue: IEEE Access, 11, 109341–109352
+  year: 2023
+  theme: time-series
+  url: https://doi.org/10.1109/ACCESS.2023.3321146
+
+- id: flow-centric
+  title: An Agent-Based Approach for Air Traffic Conflict Resolution in a Flow-Centric Airspace
+  authors: Yash Guleria, Duc-Thinh Pham, Sameer Alam
+  venue: 26th IEEE International Conference on Intelligent Transportation Systems (ITSC 2023), 5619–5626
+  year: 2023
+  theme: robust-autonomy
+  url: https://doi.org/10.1109/ITSC57777.2023.10422292
+
+- id: uncertainty-parameters
+  title: Learning Uncertainty Parameters for Assistance in Conflict Resolution
+  authors: Sarah Degaugue, Yash Guleria, Richard Alligier, Jean-Baptiste Gotteland, Nicolas Durand
+  venue: USA-Europe ATM Research and Development Seminar (2023), Savannah
+  year: 2023
+  theme: human-ai
+  url: https://hal.science/hal-04357427
+
+# 2022
+- id: drl-uncertainties
+  title: Deep Reinforcement Learning for Air Traffic Conflict Resolution Under Traffic Uncertainties
+  authors: Anurag Mukherjee, Yash Guleria, Sameer Alam
+  venue: 41st IEEE/AIAA Digital Avionics Systems Conference (DASC 2022)
+  year: 2022
+  theme: robust-autonomy
+  url: https://doi.org/10.1109/DASC55683.2022.9925772
+
+# 2021
+- id: passenger-forecasting
+  title: Air passenger forecasting using Neural Granger causal Google trend queries
+  authors: Chan Li Long, Yash Guleria, Sameer Alam
+  venue: Journal of Air Transport Management, 95, 102083
+  year: 2021
+  theme: time-series
+  url: https://doi.org/10.1016/j.jairtraman.2021.102083
+
+- id: atc-strategies
+  title: A Machine Learning Framework for Predicting ATC Conflict Resolution Strategies for Conformal Automation
+  authors: Yash Guleria, Phu N. Tran, Duc-Thinh Pham, Nicolas Durand, Sameer Alam
+  venue: 11th SESAR Innovation Days (2021)
+  year: 2021
+  theme: human-ai
+  url: https://hal.science/hal-03484034
+
+# 2019
+- id: reactionary-delay
+  title: A Multi-Agent Approach for Reactionary Delay Prediction of Flights
+  authors: Yash Guleria, Qing Cai, Sameer Alam, Lishuai Li
+  venue: IEEE Access, 7, 181565–181579
+  year: 2019
+  theme: time-series
+  url: https://doi.org/10.1109/ACCESS.2019.2957874
+
+- id: missed-connections-gates
+  title: A Passenger-Centric Model for Reducing Missed Connections at Low Cost Airports With Gates Reassignment
+  authors: Hasnain Ali, Yash Guleria, Sameer Alam, Michael Schultz
+  venue: IEEE Access, 7, 179429–179444
+  year: 2019
+  theme: time-series
+  url: https://doi.org/10.1109/ACCESS.2019.2953769
+
+- id: missed-connections-delays
+  title: Impact of Stochastic Delays, Turnaround Time and Connection Time on Missed Connections at Low Cost Airports
+  authors: Hasnain Ali, Yash Guleria, Sameer Alam, Vu Duong, Michael Schultz
+  venue: 13th USA/Europe Air Traffic Management R&D Seminar (ATM 2019)
+  year: 2019
+  theme: time-series
+  url: https://hdl.handle.net/10356/146690
