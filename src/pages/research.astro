@@ -1,35 +1,35 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Project from '../components/Project.astro';
 
 const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
-const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-for (const p of entries) {
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+for (const p of projects) {
   if (!themes.some((t) => t.id === p.data.theme)) throw new Error(`Project "${p.id}" uses unknown theme "${p.data.theme}"`);
 }
-const projects = await Promise.all(entries.map(async (p) => ({ data: p.data, Body: (await render(p)).Content })));
+const recent = projects.filter((p) => p.data.recent);
 ---
-<Base title="Research" description="Research themes and projects at LAMINAR, IIT Mandi.">
+<Base title="Research" description="Recent research, themes and projects at LAMINAR, IIT Mandi.">
   <div class="band head"><h1>Research</h1></div>
-  {themes.map((t) => (
-    <section class="band theme" id={t.id}>
-      <h2>{t.data.title}</h2>
-      <p class="lead">{t.body}</p>
-      {projects.filter((p) => p.data.theme === t.id).map(({ data, Body }) => (
-        <article class:list={['project', { wide: !data.image }]}>
-          <div>
-            <h3>{data.title}</h3>
-            <Body />
-            <p class="methods">{data.methods.join(', ')}</p>
-          </div>
-          {data.image && (
-            <figure>
-              <a href={data.image}><img src={data.image} alt={data.alt} loading="lazy" /></a>
-              <figcaption>{data.caption}</figcaption>
-            </figure>
-          )}
-        </article>
-      ))}
+  {recent.length > 0 && (
+    <section class="band theme recent" id="recent">
+      <h2>Recent research</h2>
+      {recent.map((project) => <Project project={project} />)}
     </section>
-  ))}
+  )}
+  {themes.map((t) => {
+    const own = projects.filter((p) => p.data.theme === t.id);
+    const above = own.filter((p) => p.data.recent);
+    return (
+      <section class="band theme" id={t.id}>
+        <h2>{t.data.title}</h2>
+        <p class="lead">{t.body}</p>
+        {above.length > 0 && (
+          <p>Recent work: {above.map((p, i) => <>{i > 0 && '; '}<a href={`#${p.id}`}>{p.data.title}</a></>)}</p>
+        )}
+        {own.filter((p) => !p.data.recent).map((project) => <Project project={project} />)}
+      </section>
+    );
+  })}
 </Base>

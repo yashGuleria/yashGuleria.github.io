@@ -1,0 +1,32 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const publications = await getCollection('publications');
+const papers = data.papers.map((id) => {
+  const paper = publications.find((p) => p.id === id);
+  if (!paper) throw new Error(`Project "${project.id}" uses unknown paper "${id}"`);
+  return paper.data;
+});
+---
+<article class:list={['project', { wide: !data.image || data.wideImage }]} id={project.id}>
+  <div>
+    <h3>{data.title}</h3>
+    <Content />
+    <p class="methods">{data.methods.join(', ')}</p>
+    {papers.length > 0 && (
+      <ul class="papers">
+        {papers.map((p) => <li>{p.url ? <a href={p.url}>{p.title}</a> : p.title} ({p.year})</li>)}
+      </ul>
+    )}
+  </div>
+  {data.image && (
+    <figure>
+      <a href={data.image}><img src={data.image} alt={data.alt} loading="lazy" /></a>
+      <figcaption>{data.caption}</figcaption>
+    </figure>
+  )}
+</article>

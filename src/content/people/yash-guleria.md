@@ -29,4 +29,4 @@ Before joining IIT Mandi, he was a Research Fellow at the [Air Traffic Managemen
 
 #### Teaching
 
-Neural networks for business, data science and AI, reinforcement learning, generative AI, data analytics, natural language processing, and Python programming.
+Subjects include reinforcement learning, generative AI, natural language processing and data analytics. See the [full list of courses](/courses/).

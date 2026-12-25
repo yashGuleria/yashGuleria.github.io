@@ -6,7 +6,8 @@ Built with [Astro](https://astro.build). Content lives in `src/content`; you rar
 |---|---|
 | A person | `src/content/people`, one file each (copy one to add someone; photos go in `public/img`) |
 | A publication | `src/content/publications.yaml` |
-| A project | `src/content/projects` |
+| A project | `src/content/projects` (`recent: true` lists it under Recent research) |
+| A course | `src/content/courses.yaml` |
 | A research theme | `src/content/themes` |
 | News and photos | `src/content/news` |
 | Lab name, description, contact email | `src/lab.ts` |

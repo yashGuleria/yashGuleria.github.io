@@ -1,6 +1,7 @@
 ---
 title: Conformal automation in air traffic control
 theme: human-ai
+papers: [conformal-automation, atc-strategies]
 image: /img/conformal.jpg
 alt: Conflict resolution pipeline built on models of controller behaviour
 caption: End-to-end conflict resolution pipeline using controller-conformal models.

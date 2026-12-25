@@ -8,9 +8,11 @@ interface Props { title?: string; description?: string }
 const { title, description = lab.about } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
+  ['Home', '/'],
   ['Research', '/research/'],
   ['People', '/people/'],
   ['Publications', '/publications/'],
+  ['Courses', '/courses/'],
   ['News', '/news/'],
   ['Join us', '/join/'],
 ];

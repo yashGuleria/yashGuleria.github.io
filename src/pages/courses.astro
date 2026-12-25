@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Courses" description="Courses taught by Yash Guleria, School of Management, IIT Mandi.">
+  <div class="band head"><h1>Courses</h1></div>
+  <section class="band">
+    <p class="lead">Courses taught by <a href="/people/#yash-guleria">Yash Guleria</a>.</p>
+    <ul class="courses">
+      {courses.map(({ data }) => (
+        <li>
+          <h2>{data.url ? <a href={data.url}>{data.title}</a> : data.title}</h2>
+          {(data.code || data.term) && <p class="role">{[data.code, data.term].filter(Boolean).join(', ')}</p>}
+          {data.description && <p>{data.description}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

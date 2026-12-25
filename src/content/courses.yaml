@@ -1,0 +1,30 @@
+# Courses for the Courses page, sorted by "order".
+# Optional lines for each course: code, term, description, url.
+
+- id: neural-networks-business
+  title: Neural Networks Fundamentals for Business
+  order: 1
+
+- id: data-science-ai
+  title: Introduction to Data Science and Artificial Intelligence
+  order: 2
+
+- id: reinforcement-learning
+  title: Reinforcement Learning
+  order: 3
+
+- id: generative-ai
+  title: Generative Artificial Intelligence
+  order: 4
+
+- id: data-analytics
+  title: Fundamentals of Data Analytics
+  order: 5
+
+- id: nlp
+  title: Natural Language Processing
+  order: 6
+
+- id: python
+  title: Python Programming
+  order: 7

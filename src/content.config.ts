@@ -30,9 +30,12 @@ const projects = defineCollection({
     theme: z.string(),
     order: z.number().default(100),
     image: z.string().optional(),
+    wideImage: z.boolean().default(false), // true: image goes below the text, full width
     alt: z.string().default(''),
     caption: z.string().optional(),
     methods: z.array(z.string()).default([]),
+    recent: z.boolean().default(false), // true: shown under Recent research
+    papers: z.array(z.string()).default([]), // ids from publications.yaml
   }),
 });
 
@@ -48,6 +51,18 @@ const publications = defineCollection({
   }),
 });
 
+const courses = defineCollection({
+  loader: file('./src/content/courses.yaml'),
+  schema: z.object({
+    title: z.string(),
+    order: z.number().default(100),
+    code: z.string().optional(),
+    term: z.string().optional(),
+    description: z.string().optional(),
+    url: z.string().optional(),
+  }),
+});
+
 const news = defineCollection({
   loader: md('news'),
   schema: z.object({
@@ -58,4 +73,4 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { people, themes, projects, publications, news };
+export const collections = { people, themes, projects, publications, courses, news };
