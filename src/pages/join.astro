@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { lab } from '../lab';
 ---
 <Base title="Join us" description="How to get in touch about working with LAMINAR, IIT Mandi.">
-  <div class="band head">
-    <h1>Join us</h1>
+  <PageHead title="Join us">
     <p class="lead">Students interested in the group's research are welcome to get in touch.</p>
-  </div>
+  </PageHead>
   <section class="band">
     <h2>How to get in touch</h2>
     <p>Write to <a href={`mailto:${lab.email}`}>{lab.email}</a> with:</p>

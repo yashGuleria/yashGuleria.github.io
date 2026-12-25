@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import Project from '../components/Project.astro';
 
 const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
@@ -11,25 +12,56 @@ for (const p of projects) {
 const recent = projects.filter((p) => p.data.recent);
 ---
 <Base title="Research" description="Recent research, themes and projects at LAMINAR, IIT Mandi.">
-  <div class="band head"><h1>Research</h1></div>
+  <PageHead title="Research">
+    <ul class="jump">
+      {themes.map((t) => <li><a href={`#${t.id}`}>{t.data.title}</a></li>)}
+    </ul>
+  </PageHead>
   {recent.length > 0 && (
-    <section class="band theme recent" id="recent">
+    <section class="band" id="recent">
       <h2>Recent research</h2>
       {recent.map((project) => <Project project={project} />)}
     </section>
   )}
-  {themes.map((t) => {
+  {themes.map((t, i) => {
     const own = projects.filter((p) => p.data.theme === t.id);
     const above = own.filter((p) => p.data.recent);
     return (
-      <section class="band theme" id={t.id}>
-        <h2>{t.data.title}</h2>
-        <p class="lead">{t.body}</p>
-        {above.length > 0 && (
-          <p>Recent work: {above.map((p, i) => <>{i > 0 && '; '}<a href={`#${p.id}`}>{p.data.title}</a></>)}</p>
-        )}
+      <section class:list={['band', { tint: i % 2 === 0 }]} id={t.id}>
+        <div class="theme-intro">
+          <h2>{t.data.title}</h2>
+          <div>
+            <p class="lead">{t.body}</p>
+            {above.length > 0 && (
+              <p>Recent work: {above.map((p, i) => <>{i > 0 && '; '}<a href={`#${p.id}`}>{p.data.title}</a></>)}</p>
+            )}
+          </div>
+        </div>
         {own.filter((p) => !p.data.recent).map((project) => <Project project={project} />)}
       </section>
     );
   })}
+  <dialog id="viewer" aria-label="Enlarged figure">
+    <button type="button">Close</button>
+    <img alt="" />
+    <p></p>
+  </dialog>
 </Base>
+
+<script>
+  // Figures open enlarged on the same page. Without this script the link opens the image itself.
+  const viewer = document.querySelector<HTMLDialogElement>('#viewer')!;
+  const large = viewer.querySelector('img')!;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a.zoom')) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      large.src = link.href;
+      large.alt = link.querySelector('img')!.alt;
+      viewer.querySelector('p')!.textContent = link.parentElement!.querySelector('figcaption')?.textContent ?? '';
+      viewer.showModal();
+    });
+  }
+  viewer.querySelector('button')!.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => { if (event.target === viewer) viewer.close(); });
+</script>

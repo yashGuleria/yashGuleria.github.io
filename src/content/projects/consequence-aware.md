@@ -4,7 +4,6 @@ theme: generative-ai
 recent: true
 order: 10
 image: /img/consequence-aware.png
-wideImage: true
 alt: "Overview in four parts: air traffic control communication with expert-weighted information, a two-task benchmark, the consequence-aware evaluation framework, and the main findings."
 caption: "Overview of the consequence-aware evaluation framework. Figure 1 from Chang et al., EMNLP 2026 (CC BY 4.0)."
 methods: [Large language models, Risk-aware fine-tuning, Benchmark design]

@@ -12,7 +12,7 @@ const papers = data.papers.map((id) => {
   return paper.data;
 });
 ---
-<article class:list={['project', { wide: !data.image || data.wideImage }]} id={project.id}>
+<article class:list={['project', { plain: !data.image }]} id={project.id}>
   <div>
     <h3>{data.title}</h3>
     <Content />
@@ -25,7 +25,7 @@ const papers = data.papers.map((id) => {
   </div>
   {data.image && (
     <figure>
-      <a href={data.image}><img src={data.image} alt={data.alt} loading="lazy" /></a>
+      <a class="zoom" href={data.image} aria-label={`Enlarge figure: ${data.title}`}><img src={data.image} alt={data.alt} loading="lazy" /></a>
       <figcaption>{data.caption}</figcaption>
     </figure>
   )}

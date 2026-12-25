@@ -2,18 +2,22 @@
 // The moving network from the original site, drawn slower and crisper.
 // Clicking the background adds four more points.
 // To adjust: "speed" (original 4), and the two "opacity" values (original 0.5 and 0.4).
+// "number" sets how many points there are for a given area.
+// "reach" sets how far apart two points can be and still be joined by a line.
+interface Props { number?: number; reach?: number }
+const { number = 36, reach = 170 } = Astro.props;
 ---
-<div id="network" aria-hidden="true"></div>
+<div id="network" data-number={number} data-reach={reach} aria-hidden="true"></div>
 <script is:inline src="/js/particles.js"></script>
 <script is:inline>
   particlesJS('network', {
     particles: {
-      number: { value: 33, density: { enable: true, value_area: 800 } },
+      number: { value: Number(document.getElementById('network').dataset.number), density: { enable: true, value_area: 800 } },
       color: { value: '#ffffff' },
       shape: { type: 'circle', stroke: { width: 0, color: '#000000' } },
       opacity: { value: 0.95, random: false, anim: { enable: false } },
       size: { value: 2.8, random: false, anim: { enable: false } },
-      line_linked: { enable: true, distance: 170, color: '#ffffff', opacity: 0.75, width: 1.2 },
+      line_linked: { enable: true, distance: Number(document.getElementById('network').dataset.reach), color: '#ffffff', opacity: 0.75, width: 1.2 },
       move: {
         // Stays still for visitors who ask their device for less motion.
         enable: !matchMedia('(prefers-reduced-motion: reduce)').matches,

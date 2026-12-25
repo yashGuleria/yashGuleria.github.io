@@ -30,7 +30,6 @@ const projects = defineCollection({
     theme: z.string(),
     order: z.number().default(100),
     image: z.string().optional(),
-    wideImage: z.boolean().default(false), // true: image goes below the text, full width
     alt: z.string().default(''),
     caption: z.string().optional(),
     methods: z.array(z.string()).default([]),

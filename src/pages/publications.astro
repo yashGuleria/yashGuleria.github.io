@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 
 const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
 const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
@@ -12,10 +13,9 @@ const years = [...new Set(pubs.map((p) => p.data.year))];
 const members = (await getCollection('people')).map((p) => p.data.name);
 ---
 <Base title="Publications" description="Selected publications from LAMINAR, IIT Mandi.">
-  <div class="band head">
-    <h1>Publications</h1>
+  <PageHead title="Publications">
     <p class="lead">Lab members are shown in bold. Citations and the latest updates are on <a href="https://scholar.google.com/citations?user=_8dbNYUAAAAJ&hl=en">Google Scholar</a>.</p>
-  </div>
+  </PageHead>
   <section class="band">
     <div class="filters">
       <label>Theme <select id="f-theme"><option value="">All themes</option>{used.map((t) => <option value={t.id}>{t.data.title}</option>)}</select></label>

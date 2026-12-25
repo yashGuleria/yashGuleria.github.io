@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import Portrait from '../components/Portrait.astro';
 
 const entries = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
@@ -10,7 +11,7 @@ const groups = [['lead', 'Principal investigator'], ['student', 'Students'], ['a
   .filter((g) => g.members.length);
 ---
 <Base title="People" description="The members of LAMINAR, IIT Mandi.">
-  <div class="band head"><h1>People</h1></div>
+  <PageHead title="People" />
   {groups.map((g) => (
     <section class="band group">
       <h2>{g.label}</h2>
